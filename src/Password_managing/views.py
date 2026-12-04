@@ -1,4 +1,5 @@
 import string
+import secrets
 from collections.abc import Callable
 import models as md
 import random
@@ -9,24 +10,26 @@ from Password_managing import models
 
 @dataclass
 class MainPassword:
-    password: str
-    user_name: str
-    models: md
+    user_name: str = ""
+    password: str = ""
+
 
     def password(self, main_password: str):
         while True:
             main_password = input("Enter your password: ")
-            if len(main_password) < 8:
+            if not main_password or len(main_password) < 8:
                 continue
             break
+        self.password = main_password
         return main_password
 
     def user(self, user_name):
         while True:
             user_name = input("Enter your username: ")
-            if len(user_name) < 5 or user_name[0].isdigit() or "-" in user_name or " " in user_name:
+            if not user_name or len(user_name) < 5 or user_name[0].isdigit() or "-" in user_name or " " in user_name:
                 continue
             break
+        self.user_name = user_name
         return user_name
 
     def insert_main_ids(self, user: Callable[[str],str], password: Callable[[str],str]):
@@ -40,7 +43,7 @@ class Verification:
 
     def password_generator(self, length: int):
         sample = string.ascii_lowercase + string.ascii_uppercase + string.digits + string.punctuation
-        password = "".join(random.sample(sample, length))
+        password = "".join(secrets.choice(sample) for _ in range(length))
         return password
 
     def ask_infos(self):

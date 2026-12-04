@@ -15,6 +15,7 @@ class Data:
             """)
         self.cursor.executemany(main_passwords_infos)
         self.conn.commit()
+        self.conn.close()
 
         accounts_infos = (""""
             CREATE TABLE IF NOT EXISTS accounts(
@@ -29,16 +30,20 @@ class Data:
             """)
         self.cursor.executemany(accounts_infos)
         self.conn.commit()
+        self.conn.close()
 
 
     def insert_main_account(self, user_name: str, main_password: str):
         self.cursor.execute("INSERT INTO main_passwords VALUES (?,?)", (user_name, main_password))
         self.conn.commit()
+        self.conn.close()
 
 
     def insert_account(self, id_main_password : str,  name_account: str, password_account: str):
         self.cursor.execute("INSERT INTO accounts VALUES (?,?,?)", (id_main_password, name_account, password_account))
         self.conn.commit()
+        self.conn.close()
+
 
 
 
