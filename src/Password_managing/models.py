@@ -25,7 +25,7 @@ class Data:
             
             UNIQUE (id_main_password, name_account),     
             Foreign key (id_main_password)
-                references main_passwords_infos(id_main_password) 
+                references main_passwords(id_main_password) 
                 on delete cascade
                 on update cascade            
             )
@@ -36,17 +36,19 @@ class Data:
 
 
     def insert_main_account(self, user_name: str, main_password: str):
-        self.cursor.execute("INSERT INTO main_passwords VALUES (?,?)", (user_name, main_password))
+        self.cursor.execute("INSERT INTO main_passwords (user_name, main_password) VALUES (?,?)", (user_name, main_password))
         self.conn.commit()
-        self.conn.close()
+
 
 
     def insert_account(self, id_main_password : str,  name_account: str, password_account: str):
-        self.cursor.execute("INSERT INTO accounts VALUES (?,?,?)", (id_main_password, name_account, password_account))
+        self.cursor.execute("INSERT INTO accounts (id_main_password, name_account, password_account) VALUES (?,?,?)", (id_main_password, name_account, password_account))
         self.conn.commit()
-        self.conn.close()
 
-data = Data()
+
+
+
+
 
 
 
