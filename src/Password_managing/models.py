@@ -8,29 +8,31 @@ class Data:
 
         main_passwords_infos = ("""
             CREATE TABLE IF NOT EXISTS main_passwords(
-            id_main_password int PRIMARY KEY AUTOINCREMENT,
+            id_main_password integer PRIMARY KEY AUTOINCREMENT,
             user_name text NOT NULL,
-            main_password text NOT           
+            main_password text NOT NULL     
             )
             """)
-        self.cursor.executemany(main_passwords_infos)
+        self.cursor.execute(main_passwords_infos)
         self.conn.commit()
-        self.conn.close()
 
-        accounts_infos = (""""
+        accounts_infos = ("""
             CREATE TABLE IF NOT EXISTS accounts(
-            id_account int PRIMARY KEY AUTOINCREMENT,
-            id_main_password int NOT NULL UNIQUE,
+            id_account integer PRIMARY KEY AUTOINCREMENT,
+            id_main_password integer NOT NULL,
             name_account text NOT NULL,
-            password_account text NOT NULL, 
-                       
-            constraint fk_id_main_password Foreign key (id_main_password)
-            references main_passwords_infos(id_main_password)             
+            password_account text NOT NULL,
+            
+            UNIQUE (id_main_password, name_account),     
+            Foreign key (id_main_password)
+                references main_passwords_infos(id_main_password) 
+                on delete cascade
+                on update cascade            
             )
             """)
-        self.cursor.executemany(accounts_infos)
+        self.cursor.execute(accounts_infos)
         self.conn.commit()
-        self.conn.close()
+
 
 
     def insert_main_account(self, user_name: str, main_password: str):
@@ -44,8 +46,7 @@ class Data:
         self.conn.commit()
         self.conn.close()
 
-
-
+data = Data()
 
 
 

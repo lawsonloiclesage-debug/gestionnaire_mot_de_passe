@@ -4,7 +4,6 @@ from collections.abc import Callable
 import models as md
 import random
 from dataclasses import dataclass
-
 from Password_managing import models
 
 
@@ -26,7 +25,9 @@ class MainPassword:
     def user(self, user_name):
         while True:
             user_name = input("Enter your username: ")
-            if not user_name or len(user_name) < 5 or user_name[0].isdigit() or "-" in user_name or " " in user_name:
+            if (not user_name or len(user_name) < 5
+                    or user_name[0].isdigit() or "-" in user_name
+                    or " " in user_name):
                 continue
             break
         self.user_name = user_name
