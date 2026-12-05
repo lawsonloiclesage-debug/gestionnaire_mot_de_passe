@@ -45,7 +45,9 @@ class Data:
         self.cursor.execute("INSERT INTO accounts (id_main_password, name_account, password_account) VALUES (?,?,?)", (id_main_password, name_account, password_account))
         self.conn.commit()
 
-
+    def select_accounts(self):
+        self.cursor.execute("SELECT * FROM main_passwords")
+        return self.cursor.fetchall()
 
 
 
